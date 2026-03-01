@@ -29,7 +29,7 @@ def login():
     return render_template('auth/login.html')
 
 @auth.route('/test')
-@login_required # Applique ton décorateur ici [cite: 53]
+@login_required 
 def test():
     return f"Bravo {session['user']}, tu es connecté et le décorateur fonctionne !"
 
@@ -40,6 +40,8 @@ def secret():
 
 @auth.route('/logout')
 def logout():
-    session.pop('user', None) # Supprime l'utilisateur de la session [cite: 51, 52]
+    session.pop('user', None) 
     flash('Vous avez été déconnecté.', 'success') 
     return redirect(url_for('auth.login'))
+
+#je veux tester 
