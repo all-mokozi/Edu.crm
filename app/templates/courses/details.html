@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mx-auto py-8 px-4">
+
+  <div class="bg-white rounded-t-xl shadow-sm border-b border-gray-100 p-8 bg-gradient-to-r from-indigo-50/50 to-white">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="flex items-center">
+        <div class="h-14 w-14 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-200 mr-5">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-2xl font-black text-gray-800">{{ course.title }}</h3>
+          <p class="text-sm text-gray-500 flex items-center mt-1">
+            <span class="font-semibold text-indigo-600 mr-2">Enseignant :</span>
+            {{ teacher.nom if teacher else 'Non assigné' }}
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="{{ url_for('course.lister_course') }}" class="px-4 py-2 text-sm font-bold text-gray-500 hover:text-gray-700 transition">
+          Retour aux cours
+        </a>
+        <a href="{{ url_for('course.inscrire_etudiant', course_id=course.id) }}"
+          class="inline-flex items-center justify-center px-5 py-2.5 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 transition-all shadow-md active:scale-95">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+          </svg>
+          Inscrire un étudiant
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-b-xl shadow-sm overflow-hidden">
+    <div class="p-6 border-b border-gray-50 flex items-center justify-between">
+        <h4 class="text-sm font-black text-gray-400 uppercase tracking-widest">Étudiants inscrits ({{ students | length }})</h4>
+    </div>
+
+    {% if students %}
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-gray-50/50 text-gray-400 text-xs uppercase tracking-widest border-y border-gray-50">
+            <th class="px-6 py-4 font-bold">Matricule</th>
+            <th class="px-6 py-4 font-bold">Étudiant</th>
+            <th class="px-6 py-4 font-bold">Filière</th>
+            <th class="px-6 py-4 font-bold text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-50">
+          {% for student in students %}
+          <tr class="hover:bg-indigo-50/20 transition-colors group">
+            <td class="px-6 py-4 whitespace-nowrap">
+                <span class="text-sm font-bold text-indigo-600 bg-indigo-50 px-2 py-1 rounded-lg">
+                    {{ student.matricule }}
+                </span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <div class="flex items-center">
+                <div class="h-10 w-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-700 font-bold text-sm mr-3 border border-gray-200">
+                  {{ student.nom_complet[0] | upper }}
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-bold text-gray-800 text-sm">{{ student.nom_complet }}</span>
+                  <span class="text-xs text-gray-400">{{ student.email }}</span>
+                </div>
+              </div>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+                {{ student.filiere }}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-right">
+              <button class="text-red-400 hover:text-red-600 p-2 rounded-lg hover:bg-red-50 transition-all" title="Désinscrire">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="flex flex-col items-center justify-center py-16 px-4 text-center">
+      <div class="h-20 w-20 bg-gray-50 rounded-full flex items-center justify-center mb-4 border border-gray-100">
+        <svg class="w-10 h-10 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-gray-800">Aucun inscrit pour le moment</h3>
+      <p class="mt-1 text-sm text-gray-400 max-w-xs">Commencez par ajouter des étudiants à ce cours via le bouton ci-dessus.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

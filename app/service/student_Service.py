@@ -95,6 +95,17 @@ class StudentService:
                 resultat.append(student)
         
         return resultat
+    
+    @staticmethod
+    def update(student_id, data):
+        for s in StudentService.students:
+            if s.id == student_id:
+                s.nom_complet = data['nom']
+                s.email = data['email']
+                s.date_de_naissance = data['date_de_naissance']
+                s.filiere = data['filiere']
+                return True
+        return False
                 
         
 

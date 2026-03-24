@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, redirect, url_for, flash, session, request
+from flask import Blueprint, render_template, redirect, url_for, flash, request
 from app.auth.route import login_required
 from app.service.student_Service import StudentService
 from app.service.teacher_service import TeacherService

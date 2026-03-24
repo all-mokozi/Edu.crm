@@ -57,3 +57,23 @@ def delete_student(student_id):
     else:
         flash('Étudiant non trouvé.', 'error')
     return redirect(url_for('etudiant.list_students'))
+
+@etudiant.route('/update/<int:student_id>', methods=['GET', 'POST'])
+@login_required
+def modifier_etudiant(student_id):
+    student = StudentService.get_student_by_id(student_id)
+    
+    if request.method == 'POST':
+        data = {
+            'prenom': request.form.get('prenom'),
+            'nom': request.form.get('nom'),
+            'email': request.form.get('email'),
+            'date_de_naissance': request.form.get('date_de_naissance'),
+            'filiere': request.form.get('filiere')
+        }
+        
+        if StudentService.update(student_id, data):
+            flash("Profil mis à jour avec succès !", "success")
+            return redirect(url_for('etudiant.list_students'))
+
+    return render_template('student/modifier.html', student=student)
