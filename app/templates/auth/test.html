@@ -1,22 +1,63 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>Edu.CRM - Connexion</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <title>Edu.CRM - {% block title %}{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-light">
-    <div class="container mt-5">
-        <div class="row justify-content-center">
-            <div class="col-md-4">
-                <div class="card shadow">
-                    <div class="card-header bg-primary text-white text-center">
-                        <h3>Edu.CRM Login test</h3>
-                    </div>
-                   
-                </div>
-            </div>
-        </div>
+
+<body class="bg-gray-100">
+
+<div class="flex min-h-screen">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white shadow-md hidden md:block">
+    <div class="p-4 text-xl font-bold text-blue-600">
+      Edu.CRM
     </div>
+
+    <nav class="mt-4 space-y-1">
+      <a href="/dashboard" class="block px-4 py-2 hover:bg-blue-100">Dashboard</a>
+      <a href="/students" class="block px-4 py-2 hover:bg-blue-100">Étudiants</a>
+      <a href="/teachers" class="block px-4 py-2 hover:bg-blue-100">Enseignants</a>
+      <a href="/courses" class="block px-4 py-2 hover:bg-blue-100">Cours</a>
+      <a href="/logout" class="block px-4 py-2 text-red-500 hover:bg-red-100">Déconnexion</a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <div class="flex-1 flex flex-col">
+
+    <!-- Navbar -->
+    <header class="bg-white shadow px-6 py-4 flex justify-between items-center">
+      <h1 class="font-semibold text-gray-700">Dashboard</h1>
+      <span class="text-sm text-gray-500">Admin</span>
+    </header>
+
+    <!-- Flash messages -->
+    <div class="p-4">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="mb-2 px-4 py-2 rounded 
+              {% if category == 'error' %}bg-red-100 text-red-700
+              {% elif category == 'success' %}bg-green-100 text-green-700
+              {% else %}bg-blue-100 text-blue-700{% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    </div>
+
+    <!-- Content -->
+    <main class="p-6">
+      {% block content %}{% endblock %}
+    </main>
+
+  </div>
+
+</div>
+
 </body>
 </html>

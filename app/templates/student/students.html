@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% import 'macros/pagination.html' as macros %}
+
+{% block content %}
+<div class="container mx-auto ">
+    
+    <div class="bg-white rounded-t-xl shadow-sm border-b border-gray-100 p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+                <h3 class="text-xl font-bold text-gray-800">Liste des Étudiants</h3>
+                <p class="text-sm text-gray-500">Gérez les inscriptions et les profils étudiants</p>
+            </div>
+            <a href="{{ url_for('etudiant.ajouter_etudiant') }}" 
+               class="inline-flex items-center justify-center px-5 py-2.5 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-all shadow-sm active:transform active:scale-95">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                Ajouter un étudiant
+            </a>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-4 items-center bg-gray-50 p-4 rounded-lg border border-gray-100">
+            
+            <div class="w-full lg:w-64">
+                <form action="#" method="GET" class="relative">
+                    {% if request.args.get('search') %}
+                        <input type="hidden" name="search" value="{{ request.args.get('search') }}">
+                    {% endif %}
+                    
+                    <select name="filiere" id="filiere" onchange="this.form.submit()"
+                        class="block w-full pl-4 pr-10 py-2.5 text-sm text-gray-700 bg-white border border-gray-200 rounded-lg shadow-sm appearance-none focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all cursor-pointer">
+                        <option value="">Toutes les filières</option>
+                        <option value="Management Digital" {{ 'selected' if request.args.get('filiere') == 'Management Digital' }}>Management Digital</option>
+                        <option value="Réseaux & Sécurité" {{ 'selected' if request.args.get('filiere') == 'Réseaux & Sécurité' }}>Réseaux & Sécurité</option>
+                        <option value="Génie Logiciel" {{ 'selected' if request.args.get('filiere') == 'Génie Logiciel' }}>Génie Logiciel</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                </form>
+            </div>
+
+            <div class="w-full lg:flex-1">
+                <form action="#" method="GET" class="relative flex items-center gap-2">
+                    {% if request.args.get('filiere') %}
+                        <input type="hidden" name="filiere" value="{{ request.args.get('filiere') }}">
+                    {% endif %}
+                    
+                    <div class="relative w-full">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </div>
+                        <input type="text" name="search" value="{{ request.args.get('search', '') }}"
+                            placeholder="Rechercher par nom ou email..."
+                            class="block w-full pl-10 pr-4 py-2.5 text-sm text-gray-700 bg-white border border-gray-200 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all">
+                    </div>
+                    <button type="submit" class="px-4 py-2.5 bg-gray-800 text-white text-sm font-medium rounded-lg hover:bg-gray-900 transition-colors shadow-sm whitespace-nowrap">
+                        Rechercher
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-b-xl shadow-sm overflow-hidden">
+        {% if students %}
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-gray-50 text-gray-600 text-xs uppercase tracking-wider border-y border-gray-100">
+                        <th class="px-6 py-4 font-semibold">ID / Mat.</th>
+                        <th class="px-6 py-4 font-semibold">Étudiant</th>
+                        <th class="px-6 py-4 font-semibold">Filière</th>
+                        <th class="px-6 py-4 font-semibold text-center">Date de naissance</th>
+                        <th class="px-6 py-4 font-semibold text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    {% for student in students %}
+                    <tr class="hover:bg-gray-50/50 transition-colors group">
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex flex-col">
+                                <span class="text-xs font-mono text-gray-400">#{{ student.id }}</span>
+                                <span class="text-sm font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded inline-block mt-1 w-max">{{ student.matricule }}</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex items-center">
+                                <div class="h-10 w-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-sm mr-3">
+                                    {{ student.nom_complet[0] | upper }}
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="font-medium text-gray-900">{{ student.nom_complet }}</span>
+                                    <span class="text-xs text-gray-500">{{ student.email }}</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border
+                                {% if student.filiere == 'Informatique' %} bg-green-50 text-green-700 border-green-100
+                                {% elif student.filiere == 'Management Digital' %} bg-purple-50 text-purple-700 border-purple-100
+                                {% else %} bg-blue-50 text-blue-700 border-blue-100 {% endif %}">
+                                {{ student.filiere }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-600">
+                            {{ student.date_de_naissance }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                            <div class="flex justify-end items-center space-x-2">
+                                <a href="#" class="inline-flex items-center px-3 py-1.5 bg-white border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 focus:outline-none transition-colors">
+                                    <svg class="w-4 h-4 mr-1.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                                    Modifier
+                                </a>
+                                <form action="{{ url_for('etudiant.delete_student', student_id=student.id) }}" 
+                                      method="POST" 
+                                      class="inline"
+                                      onsubmit="return confirm('Confirmer la suppression de cet étudiant ?');">
+                                    <button type="submit" class="inline-flex items-center px-3 py-1.5 bg-white border border-red-200 rounded-md text-red-600 hover:bg-red-50 hover:border-red-300 focus:outline-none transition-colors">
+                                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                        Supprimer
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100">
+            {{ macros.render_pagination(pagination['page'], pagination['pages'], 'etudiant.list_students') }}
+        </div>
+        
+        {% else %}
+        <div class="flex flex-col items-center justify-center py-12 px-4 text-center">
+            <div class="h-24 w-24 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+                <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+            </div>
+            <h3 class="text-lg font-medium text-gray-900">Aucun étudiant trouvé</h3>
+            <p class="mt-1 text-sm text-gray-500 max-w-sm">Il semble qu'il n'y ait pas d'étudiants correspondant à vos critères actuels.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -13,7 +13,8 @@ def login_required(f):
         return f(*args, **kwargs)
     return decorated_function
 
-@auth.route('/login', methods=['GET', 'POST'])
+@auth.route('/', methods=['GET', 'POST'])
+
 def login():
     if request.method == 'POST':
         username = request.form['username']
@@ -22,21 +23,14 @@ def login():
         if username == 'admin' and password == 'password':
             session['user'] = username 
             flash('Connexion réussie !', 'success') 
-            return redirect(url_for('auth.test')) 
+            return redirect(url_for('dashboard.dash')) 
         else:
             flash('Identifiants invalides.', 'danger') 
     
     return render_template('auth/login.html')
 
-@auth.route('/test')
-@login_required 
-def test():
-    return f"Bravo {session['user']}, tu es connecté et le décorateur fonctionne !"
 
-@auth.route('/admin_seulement')
-@login_required
-def secret():
-    return f"Bienvenue dans la zone secrète, {session['user']} !"
+
 
 @auth.route('/logout')
 def logout():
@@ -44,4 +38,3 @@ def logout():
     flash('Vous avez été déconnecté.', 'success') 
     return redirect(url_for('auth.login'))
 
-#je veux tester 
