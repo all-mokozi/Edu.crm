@@ -9,6 +9,13 @@ def lister_professeurs():
     
     num_page = request.args.get('page', 1, type=int)
     teachers = TeacherService.get_all_teachers()
+    terme=request.args.get('search')
+  
+    
+    
+
+    if terme:
+        teachers=TeacherService.recherche_par_nom_ou_filiere_ou_mat(terme)
     pagination = StudentService.pagination(num_page, per_page=3, students=teachers)
 
     return render_template('teacher/professors.html',
@@ -43,3 +50,20 @@ def supprimer_professeur(teacher_id):
     return redirect(url_for('teacher.lister_professeurs'))
         
     
+@teacher.route('/modifier/<int:teacher_id>', methods=['GET', 'POST'])
+@login_required
+def modifier_teacher(teacher_id):
+    teacher = TeacherService.get_teacher_by_id(teacher_id)
+    
+    if request.method == 'POST':
+        data = {
+            'nom': request.form.get('nom'),
+            'email': request.form.get('email'),
+            'specialite': request.form.get('specialite') 
+        }
+        
+        if TeacherService.update(teacher_id, data):
+            flash("Profil enseignant mis à jour !", "success")
+            return redirect(url_for('teacher.lister_professeurs'))
+
+    return render_template('teacher/modifier.html', teacher=teacher)

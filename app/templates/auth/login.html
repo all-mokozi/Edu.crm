@@ -19,7 +19,6 @@
                 <p class="text-sm text-gray-500 mt-1">Connecte-toi à ton espace</p>
             </div>
 
-            <!-- Flash messages -->
             {% with messages = get_flashed_messages(with_categories=true) %}
               {% if messages %}
                 <div class="mb-4 space-y-2">
@@ -39,7 +38,6 @@
               {% endif %}
             {% endwith %}
 
-            <!-- Form -->
             <form method="POST" class="space-y-5">
 
                 <!-- Username -->

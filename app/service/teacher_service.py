@@ -85,4 +85,25 @@ class TeacherService:
                     return teacher
             return None
         
-    
+    @staticmethod
+    def update(teacher_id, data):
+        for t in TeacherService.teachers:
+            if t.id == teacher_id:
+                t.nom = data['nom']
+                t.email = data['email']
+                # On remet la spécialité correctement
+                t.specialite = data['specialite'] 
+                return True
+        return False
+    @staticmethod
+    def recherche_par_nom_ou_filiere_ou_mat(mot):
+        if not mot:
+            return TeacherService.teachers
+        
+        resultat = []
+        terme=mot.lower()
+        for teacher in TeacherService.teachers:
+            if terme in teacher.nom or terme in teacher.email :
+                resultat.append(teacher)
+        
+        return resultat

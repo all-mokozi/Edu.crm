@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Modifier Enseignant{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto pt-20 pb-8 px-4">
+    
+    <div class="flex items-center justify-between mb-6">
+        <a href="{{ url_for('teacher.lister_professeurs') }}" class="group flex items-center text-xs font-bold text-gray-500 hover:text-indigo-600 transition-all">
+            <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+            Retour
+        </a>
+        <span class="text-[10px] text-gray-400 uppercase tracking-widest font-black">Édition Professeur</span>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+        <div class="flex flex-col md:flex-row">
+            
+            <div class="bg-slate-800 md:w-1/3 p-6 text-white flex flex-col justify-center items-center text-center relative">
+                <div class="relative z-10">
+                    <div class="h-16 w-16 bg-white/10 rounded-2xl mb-3 mx-auto flex items-center justify-center text-xl font-bold backdrop-blur-md border border-white/10">
+                        {{ teacher.nom[0] | upper }}
+                    </div>
+                    <h2 class="text-lg font-bold leading-tight">Enseignant</h2>
+                    <p class="text-xs text-slate-400 mt-1">ID: {{ teacher.id }}</p>
+                </div>
+            </div>
+
+            <div class="md:w-2/3 p-6 lg:p-8">
+                <form action="{{ url_for('teacher.modifier_teacher', teacher_id=teacher.id) }}" method="POST" class="space-y-4">
+                    
+                    <div>
+                        <label class="text-[10px] font-bold uppercase text-gray-500 ml-1">Nom Complet</label>
+                        <input type="text" name="nom" value="{{ teacher.nom }}" required
+                            class="w-full px-4 py-2.5 mt-1 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none text-sm">
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] font-bold uppercase text-gray-500 ml-1">Email</label>
+                        <input type="email" name="email" value="{{ teacher.email }}" required
+                            class="w-full px-4 py-2.5 mt-1 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none text-sm">
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] font-bold uppercase text-gray-500 ml-1">Spécialité / Département</label>
+                        <select name="specialite" required
+                            class="w-full px-4 py-2.5 mt-1 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none text-sm">
+                            <option value="Mathématiques" {{ 'selected' if teacher.specialite == 'Mathématiques' }}>Mathématiques</option>
+                            <option value="Informatique" {{ 'selected' if teacher.specialite == 'Informatique' }}>Informatique</option>
+                            <option value="Physique" {{ 'selected' if teacher.specialite == 'Physique' }}>Physique</option>
+                        </select>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" class="w-full bg-slate-800 hover:bg-black text-white py-3 rounded-xl font-bold text-sm transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                            <span>Sauvegarder les modifications</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
