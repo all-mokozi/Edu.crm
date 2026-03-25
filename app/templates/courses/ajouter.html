@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto pt-16 px-4">
+    <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+        
+        <div class="bg-slate-800 p-8 text-white">
+            <h2 class="text-2xl font-black">Créer un nouveau cours</h2>
+            <p class="text-slate-400 text-sm mt-2">Remplissez les détails et assignez un enseignant.</p>
+        </div>
+
+        <form action="{{ url_for('course.ajouter_cours') }}" method="POST" class="p-8 space-y-8">
+            
+            <div class="space-y-2">
+                <label class="text-[11px] font-black uppercase text-gray-400 ml-1">Nom de la matière</label>
+                <input type="text" name="titre" required placeholder="ex: Programmation Python"
+                    class="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition-all">
+            </div>
+
+            <hr class="border-gray-100">
+
+            <div class="space-y-4">
+                <label class="text-[11px] font-black uppercase text-gray-400 ml-1">Enseignant responsable</label>
+                
+                <div class="flex gap-4">
+                    <label class="flex-1 cursor-pointer">
+                        <input type="radio" name="teacher_option" value="existing" checked class="hidden peer" onchange="toggleTeacherForm()">
+                        <div class="p-4 text-center border-2 border-gray-200 rounded-2xl peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 text-gray-500 font-bold transition-all">
+                            Choisir dans la liste
+                        </div>
+                    </label>
+                    <label class="flex-1 cursor-pointer">
+                        <input type="radio" name="teacher_option" value="new" class="hidden peer" onchange="toggleTeacherForm()">
+                        <div class="p-4 text-center border-2 border-gray-200 rounded-2xl peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 text-gray-500 font-bold transition-all">
+                            + Créer un nouveau prof
+                        </div>
+                    </label>
+                </div>
+
+                <div id="existing_teacher_section" class="relative mt-4">
+                    <select name="teacher_id" id="teacher_id_select" required
+                        class="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-4 focus:ring-indigo-500/10 outline-none appearance-none cursor-pointer">
+                        <option value="" disabled selected>Choisir un professeur...</option>
+                        {% for t in teachers %}
+                            <option value="{{ t.id }}">{{ t.nom }} ({{ t.specialite }})</option>
+                        {% endfor %}
+                    </select>
+                    <div class="absolute inset-y-0 right-5 flex items-center pointer-events-none text-gray-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                </div>
+
+                <div id="new_teacher_section" class="hidden space-y-4 mt-4 bg-gray-50 p-6 rounded-2xl border border-gray-200">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <input type="text" name="nom_prof" id="nom_prof_input" placeholder="Nom complet"
+                                class="w-full px-5 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all">
+                        </div>
+                        <div>
+                            <input type="email" name="email_prof" id="email_prof_input" placeholder="Email académique"
+                                class="w-full px-5 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all">
+                        </div>
+                    </div>
+                    <div>
+                        <input type="text" name="specialite_prof" id="spec_prof_input" placeholder="Spécialité (ex: Mathématiques)"
+                            class="w-full px-5 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all">
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6">
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-2xl font-bold shadow-lg shadow-indigo-100 transition-all active:scale-95">
+                    Enregistrer le cours
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+function toggleTeacherForm() {
+    const isNew = document.querySelector('input[name="teacher_option"]:checked').value === 'new';
+    
+    const existingSection = document.getElementById('existing_teacher_section');
+    const newSection = document.getElementById('new_teacher_section');
+    
+    const selectElt = document.getElementById('teacher_id_select');
+    const nomInput = document.getElementById('nom_prof_input');
+    const emailInput = document.getElementById('email_prof_input');
+    const specInput = document.getElementById('spec_prof_input');
+
+    if (isNew) {
+        // Afficher nouveau prof
+        existingSection.classList.add('hidden');
+        newSection.classList.remove('hidden');
+        
+        // Gérer les champs obligatoires (required)
+        selectElt.removeAttribute('required');
+        nomInput.setAttribute('required', 'required');
+        emailInput.setAttribute('required', 'required');
+        specInput.setAttribute('required', 'required');
+    } else {
+        // Afficher liste existante
+        existingSection.classList.remove('hidden');
+        newSection.classList.add('hidden');
+        
+        // Gérer les champs obligatoires (required)
+        selectElt.setAttribute('required', 'required');
+        nomInput.removeAttribute('required');
+        emailInput.removeAttribute('required');
+        specInput.removeAttribute('required');
+    }
+}
+</script>
+{% endblock %}

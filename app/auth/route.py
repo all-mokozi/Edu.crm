@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, redirect, url_for, flash, session, request
 from functools import wraps
+from app.service.auth_service import AuthService
 
 auth = Blueprint('auth', __name__)
 
@@ -14,22 +15,19 @@ def login_required(f):
     return decorated_function
 
 @auth.route('/', methods=['GET', 'POST'])
-
 def login():
     if request.method == 'POST':
         username = request.form['username']
         password = request.form['password']
         
-        if username == 'admin' and password == 'password':
+        if AuthService.authenticate(username, password):
             session['user'] = username 
             flash('Connexion réussie !', 'success') 
-            return redirect(url_for('dashboard.dash')) 
-        else:
-            flash('Identifiants invalides.', 'danger') 
+            return redirect(url_for('dashboard.dash',nom=username)) 
+        
+        flash('Identifiants invalides.', 'danger') 
     
     return render_template('auth/login.html')
-
-
 
 
 @auth.route('/logout')

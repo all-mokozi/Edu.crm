@@ -67,3 +67,6 @@ def modifier_teacher(teacher_id):
             return redirect(url_for('teacher.lister_professeurs'))
 
     return render_template('teacher/modifier.html', teacher=teacher)
+# @teacher.route()
+# @login_required
+# def assignner_cours():

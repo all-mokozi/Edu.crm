@@ -36,6 +36,18 @@ class CoursService:
         
         return etudiants_inscrits
                     
-                
-            
+    @staticmethod
+    def create_course(title, teacher_id):
+        
+        for c in CoursService.courses:
+            if c.title.strip().lower() == title.strip().lower():
+                return None 
+
+        last_id = max([c.id for c in CoursService.courses], default=0)
+        new_id = last_id + 1
+        
+        new_course = Course(id=new_id, title=title, teacher_id=int(teacher_id))
+        CoursService.courses.append(new_course)
+        
+        return new_course
             

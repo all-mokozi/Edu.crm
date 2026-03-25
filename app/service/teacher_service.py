@@ -57,17 +57,33 @@ class TeacherService:
                 return teacher
         return None
 
+    # @staticmethod
+    # def create_teacher(nom, email, specialite):
+        
+    #     TeacherService.teachers.append(Teacher(
+    #         id=len(TeacherService.teachers) + 1,
+    #         nom=nom,
+    #         email=email,
+    #         specialite=specialite
+    #     ))
+    #     return TeacherService.teachers[-1]
+
     @staticmethod
     def create_teacher(nom, email, specialite):
-        TeacherService.teachers.append(Teacher(
-            id=len(TeacherService.teachers) + 1,
+        if TeacherService.get_teacher_by_email(email):
+            return None 
+
+        last_id = max([t.id for t in TeacherService.teachers], default=0)
+        new_id = last_id + 1
+
+        new_teacher = Teacher(
+            id=new_id,
             nom=nom,
             email=email,
             specialite=specialite
-        ))
-        return TeacherService.teachers[-1]
-
-   
+        )
+        TeacherService.teachers.append(new_teacher)
+        return new_teacher
 
     @staticmethod
     def delete_teacher(teacher_id):
@@ -91,7 +107,6 @@ class TeacherService:
             if t.id == teacher_id:
                 t.nom = data['nom']
                 t.email = data['email']
-                # On remet la spécialité correctement
                 t.specialite = data['specialite'] 
                 return True
         return False
