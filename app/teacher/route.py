@@ -28,6 +28,9 @@ def ajouter_professeur():
         nom = request.form.get('nom')
         email = request.form.get('email')
         specialite = request.form.get('specialite')
+        if not nom or not email or not specialite:
+            flash('Tous les champs sont obligatoires. Veuillez remplir le formulaire.', 'error')
+            return render_template('teacher/ajouter_professeur.html')
         teacher_exite = TeacherService.get_teacher_by_email(email)
         if teacher_exite:
             flash('Un professeur avec cet email existe déjà.', 'error')
@@ -56,11 +59,15 @@ def modifier_teacher(teacher_id):
     teacher = TeacherService.get_teacher_by_id(teacher_id)
     
     if request.method == 'POST':
-        data = {
-            'nom': request.form.get('nom'),
-            'email': request.form.get('email'),
-            'specialite': request.form.get('specialite') 
-        }
+        nom = request.form.get('nom', '').strip()
+        email = request.form.get('email', '').strip()
+        specialite = request.form.get('specialite', '').strip()
+
+        if not nom or not email or not specialite:
+            flash("Erreur : Les champs ne peuvent pas être vides.", "error")
+            return render_template('teacher/modifier.html', teacher=teacher)
+
+        data = {'nom': nom, 'email': email, 'specialite': specialite}
         
         if TeacherService.update(teacher_id, data):
             flash("Profil enseignant mis à jour !", "success")

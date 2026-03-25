@@ -86,6 +86,7 @@ def ajouter_cours():
             email = request.form.get('email_prof')
             spec = request.form.get('specialite_prof')
             
+            
             nouveau_prof = TeacherService.create_teacher(nom, email, spec)
             
             if nouveau_prof:
